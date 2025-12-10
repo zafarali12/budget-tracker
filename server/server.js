@@ -20,7 +20,7 @@ con.then(db => {
 
     // listen to the http server 
     app.listen(port, () => {
-        console.log(`Server is running on port: http://localhost:${port}`)
+        console.log(`Server is running on port: https://localhost/8080`)
     })
 
     app.on('error', err => console.log(`Failed To Connect with HTTP Server : ${err}`));

@@ -1,47 +1,46 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const baseURI = 'http://localhost:8080';
-
+const baseURI = ''
 export const apiSlice = createApi({
-    baseQuery: fetchBaseQuery({ baseUrl: baseURI }),
-    tagTypes: ['categories', 'transaction'],
-    endpoints: builder => ({
-
-        // GET categories
-        getCategories: builder.query({
+    baseQuery : fetchBaseQuery({ baseUrl : baseURI}),
+    endpoints : builder => ({
+        // get categories
+        getCategories : builder.query({
+            // get: 'http://localhost:8080/api/categories'
             query: () => '/api/categories',
             providesTags: ['categories']
         }),
 
-        // GET labels: should return pure array of transactions
-        getLabels: builder.query({
-            query: () => '/api/labels',
-            transformResponse: (response) => {
-                // ✨ ensure array return hota hai
-                return Array.isArray(response) ? response : response.data;
-            },
+        // get labels
+        getLabels : builder.query({
+            // get: 'http://localhost:8080/api/labels'
+            query : () => '/api/labels',
             providesTags: ['transaction']
         }),
 
-        // ADD transaction
-        addTransaction: builder.mutation({
-            query: (newTransaction) => ({
+        // add new Transaction
+        addTransaction : builder.mutation({
+            query : (initialTransaction) => ({
+                  // post: 'http://localhost:8080/api/transaction'
                 url: '/api/transaction',
-                method: 'POST',
-                body: newTransaction
+                method: "POST",
+                body: initialTransaction
             }),
             invalidatesTags: ['transaction']
         }),
 
-        // DELETE transaction (FINAL FIX)
-        deleteTransaction: builder.mutation({
-            query: (id) => ({
-                url: `/api/transaction/${id}`,
-                method: 'DELETE'
+        // delete record
+        deleteTransaction : builder.mutation({
+            query : recordId => ({
+                // delete: 'http://localhost:8080/api/transaction'
+                url : '/api/transaction',
+                method : "DELETE",
+                body : recordId
             }),
             invalidatesTags: ['transaction']
-        }),
+        })
+
     })
-});
+})
 
 export default apiSlice;

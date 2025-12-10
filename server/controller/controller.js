@@ -1,6 +1,6 @@
 const model = require('../models/model');
 
-//  post: http://localhost:8080/api/categories
+//  post: http://PORT:8080/api/categories
 async function create_Categories(req, res){
    const Create = new model.Categories({
        type: "Expense",
@@ -13,7 +13,7 @@ async function create_Categories(req, res){
    });
 }
 
-//  get: http://localhost:8080/api/categories
+//  get: http://PORT:8080/api/categories
 async function  get_Categories(req, res){
     let data = await model.Categories.find({})
 
@@ -21,7 +21,7 @@ async function  get_Categories(req, res){
     return res.json(filter);
 }
 
-//  post: http://localhost:8080/api/transaction
+//  post: http://PORT:8080/api/transaction
 async function create_Transaction(req, res){
     if(!req.body) return res.status(400).json("Post HTTP Data not Provided");
     let { name, type, amount } = req.body;
@@ -42,13 +42,13 @@ async function create_Transaction(req, res){
 
 }
 
-//  get: http://localhost:8080/api/transaction
+//  get: http://PORT:8080/api/transaction
 async function get_Transaction(req, res){
     let data = await model.Transaction.find({});
     return res.json(data);
 }
 
-//  delete: http://localhost:8080/api/transaction
+//  delete: http://PORT:8080/api/transaction
 async function delete_Transaction(req, res) {
     const id = req.params.id;
     if (!id) return res.status(400).json({ message: "Transaction ID not found" });
@@ -58,7 +58,7 @@ async function delete_Transaction(req, res) {
         .catch(err => res.status(400).json({ message: err.message }));
 }
 
-//  get: http://localhost:8080/api/labels
+//  get: http://PORT:8080/api/labels
 async function get_Labels(req, res){
 
     model.Transaction.aggregate([
